@@ -189,9 +189,9 @@ input{font:16px "Lora",serif;padding:10px 14px;border-radius:6px;border:2px soli
       <div class="cal">
         <div class="cal-top">Tờ lịch hôm nay</div>
         <div class="cal-body">
-          <h2 id="sideTitle">Tới lượt bạn quay</h2>
+          <h2 id="sideTitle">Đang tải vòng quay…</h2>
           <p id="sideText">Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.</p>
-          <button class="big" id="spin" type="button">Quay!</button>
+          <button class="big" id="spin" type="button" disabled>Quay!</button>
           <div class="count" id="count"></div>
           <div class="msg" id="msg" role="status"></div>
         </div>
@@ -202,7 +202,7 @@ input{font:16px "Lora",serif;padding:10px 14px;border-radius:6px;border:2px soli
     <div class="head"><h2>Ai mang món gì?</h2><button class="btn" id="copy" type="button">Copy danh sách</button></div>
     <ul class="list" id="list"></ul>
     <div class="nomam"><h3>Ai không ăn được mắm nêm?</h3><p>Nếu bạn không ăn được mắm nêm, bạn ghi tên vào đây. Người mang nước chấm sẽ pha thêm một chén nước mắm chua ngọt cho bạn.</p><form id="nmForm" class="nmrow"><input id="nmName" maxlength="40" placeholder="Tên bạn" aria-label="Tên người không ăn được mắm nêm"><button class="btn" type="submit">Thêm tên</button></form><div id="nmList" class="chips"></div><div id="nmMsg" role="status"></div></div>
-    <p class="foot">Kết quả được lưu trên máy đang mở trang này. Nếu bạn lỡ ghi nhầm, bạn bấm "Xoá" để món đó quay lại vòng quay.</p>
+    <p class="foot">Cả team mở link này đều thấy chung một danh sách, tự cập nhật vài giây một lần. Nếu bạn lỡ ghi nhầm, bạn bấm "Xoá" để món đó quay lại vòng quay.</p>
   </div></section>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="resName">
@@ -235,12 +235,34 @@ const ITEMS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const ico=id=>`<svg viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#paper)"><use href="#i-${id}"/></g></svg>`;
-const KEY='gom-do-thu-hai-v1';
-let state={assign:{},nomam:[]};
-try{const raw=localStorage.getItem(KEY);if(raw)state=JSON.parse(raw)}catch(e){}
-state.assign=state.assign||{};state.nomam=Array.isArray(state.nomam)?state.nomam:[];
+const DB='https://vongquay-gomdo-2026-default-rtdb.asia-southeast1.firebasedatabase.app/gomdo';
+let state={assign:{},nomam:[]},loaded=false,busy=false;
 const free=()=>ITEMS.filter(i=>!state.assign[i.id]);
 let rot=0,spinning=false,picked=null;
+async function api(path,method,body){
+  const r=await fetch(DB+path+'.json',{method:method||'GET',cache:'no-store',body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error('db '+r.status);
+  return r.json();
+}
+async function load(){
+  const d=await api('')||{};
+  const assign={};
+  for(const [k,v] of Object.entries(d.assign||{}))if(ITEMS.some(i=>i.id===k)&&typeof v==='string')assign[k]=v;
+  const nomam=Object.entries(d.nomam||{}).filter(([,v])=>typeof v==='string').map(([k,n])=>({k,n}));
+  return {assign,nomam};
+}
+async function refresh(){
+  if(busy||spinning||$('dlg').classList.contains('on'))return;
+  try{const s=await load();const ch=JSON.stringify(s)!==JSON.stringify(state);state=s;if(!loaded||ch){loaded=true;render()}}
+  catch(e){if(!loaded){$('sideTitle').textContent='Chưa tải được vòng quay';$('sideText').textContent='Bạn kiểm tra mạng rồi tải lại trang nhé.'}}
+}
+async function act(fn,okMsg,target){
+  busy=true;$(target||'msg').textContent='Đang lưu…';$('spin').disabled=true;
+  let msg=okMsg;
+  try{const m=await fn();if(typeof m==='string')msg=m}
+  catch(e){msg='Chưa lưu được. Bạn kiểm tra mạng rồi thử lại nhé.'}
+  busy=false;try{state=await load()}catch(e){}render();$(target||'msg').textContent=msg;
+}
 
 function drawWheel(){
   const f=free(),g=$('rot');rot=0;g.style.transition='none';g.style.transform='rotate(0deg)';
@@ -261,19 +283,14 @@ function renderList(){
   }).join('');
   const left=free().length;
   $('count').textContent=left?`Hiện còn ${left} trên 9 món chưa có người nhận.`:'Cả 9 món đều đã có người nhận.';
-  $('spin').disabled=!left;
+  $('spin').disabled=!left||busy||!loaded;
   $('sideTitle').textContent=left?'Tới lượt bạn quay':'Cả team đã chia xong, hẹn gặp nhau thứ Hai!';
   $('sideText').textContent=left?'Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.':'Bạn xem danh sách bên dưới. Bạn bấm "Copy danh sách" để gửi vào nhóm chat.';
 }
-function renderNomam(){const l=state.nomam;$('nmList').innerHTML=l.length?l.map((n,i)=>`<span class="chip">${esc(n)}<button type="button" data-nm="${i}" aria-label="Bỏ tên ${esc(n)}">×</button></span>`).join(''):'<span class="note">Hiện chưa có ai ghi tên.</span>'}
+function renderNomam(){const l=state.nomam;$('nmList').innerHTML=l.length?l.map(o=>`<span class="chip">${esc(o.n)}<button type="button" data-nm="${esc(o.k)}" aria-label="Bỏ tên ${esc(o.n)}">×</button></span>`).join(''):'<span class="note">Hiện chưa có ai ghi tên.</span>'}
 function render(){drawWheel();renderList();renderNomam()}
-function save(okMsg,target){
-  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-  $(target||'msg').textContent=okMsg;
-}
-
 $('spin').addEventListener('click',()=>{
-  const f=free();if(spinning||!f.length)return;
+  const f=free();if(spinning||busy||!loaded||!f.length)return;
   spinning=true;$('spin').disabled=true;$('msg').textContent='';
   const k=Math.floor(Math.random()*f.length),seg=360/f.length,mid=k*seg+seg/2,jit=(Math.random()-.5)*seg*.6;
   const target=Math.ceil(rot/360)*360+360*6+(360-mid)+jit;rot=target;
@@ -300,32 +317,37 @@ $('form').addEventListener('submit',e=>{
   if(dup){const it=ITEMS.find(i=>i.id===dup[0]);$('err').textContent=`${name} đã nhận "${it?it.name:dup[0]}" rồi. Nếu là người khác trùng tên, bạn thêm chữ để phân biệt nhé.`;return}
   try{localStorage.setItem('gom-name',name)}catch(x){}
   const it=picked;closeDlg();
-  state={...state,assign:{...state.assign,[it.id]:name}};render();
-  save(`Đã chốt: ${name} sẽ mang ${it.name}${it.qty?' ('+it.qty+')':''}.`);
+  act(async()=>{
+    const cur=await load();
+    if(cur.assign[it.id])return `Tiếc quá, ${cur.assign[it.id]} vừa nhận món ${it.name} trước bạn. Bạn quay lại nhé.`;
+    const d=Object.entries(cur.assign).find(([,v])=>v.toLowerCase()===name.toLowerCase());
+    if(d)return `${name} đã nhận một món khác rồi.`;
+    await api('/assign/'+it.id,'PUT',name);
+  },`Đã chốt: ${name} sẽ mang ${it.name}${it.qty?' ('+it.qty+')':''}.`);
 });
 let pendingDel=null;
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]');if(!b)return;
   const id=b.dataset.del;
   if(pendingDel!==id){pendingDel=id;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(pendingDel===id){pendingDel=null;renderList()}},3000);return}
-  pendingDel=null;const a={...state.assign};delete a[id];
-  state={...state,assign:a};render();save('Đã xoá. Món này đã quay lại vòng quay.');
+  pendingDel=null;if(busy)return;
+  act(()=>api('/assign/'+id,'DELETE'),'Đã xoá. Món này đã quay lại vòng quay.');
 });
 $('nmForm').addEventListener('submit',e=>{
   e.preventDefault();const n=$('nmName').value.trim().replace(/\s+/g,' ');if(!n)return;$('nmName').value='';
-  if(state.nomam.some(x=>x.toLowerCase()===n.toLowerCase())){$('nmMsg').textContent=`Tên ${n} đã có trong danh sách rồi.`;return}
-  state={...state,nomam:[...state.nomam,n]};renderNomam();save(`Đã ghi chú: ${n} không ăn được mắm nêm.`,'nmMsg');
+  if(state.nomam.some(x=>x.n.toLowerCase()===n.toLowerCase())){$('nmMsg').textContent=`Tên ${n} đã có trong danh sách rồi.`;return}
+  if(busy)return;act(()=>api('/nomam','POST',n),`Đã ghi chú: ${n} không ăn được mắm nêm.`,'nmMsg');
 });
 $('nmList').addEventListener('click',e=>{
-  const b=e.target.closest('[data-nm]');if(!b)return;const l=[...state.nomam];l.splice(+b.dataset.nm,1);
-  state={...state,nomam:l};renderNomam();save('Đã bỏ tên khỏi ghi chú mắm nêm.','nmMsg');
+  const b=e.target.closest('[data-nm]');if(!b||busy)return;const k=b.dataset.nm;
+  if(!/^[-\w]+$/.test(k))return;act(()=>api('/nomam/'+k,'DELETE'),'Đã bỏ tên khỏi ghi chú mắm nêm.','nmMsg');
 });
 $('copy').addEventListener('click',async()=>{
-  const t='Gom đồ ăn thứ Hai\n'+ITEMS.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}: ${state.assign[i.id]||'chưa có ai'}`).join('\n')+(state.nomam.length?'\nKhông ăn được mắm nêm (cần nước mắm chua ngọt): '+state.nomam.join(', '):'');
+  const t='Gom đồ ăn thứ Hai\n'+ITEMS.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}: ${state.assign[i.id]||'chưa có ai'}`).join('\n')+(state.nomam.length?'\nKhông ăn được mắm nêm (cần nước mắm chua ngọt): '+state.nomam.map(o=>o.n).join(', '):'');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Đã copy!';setTimeout(()=>$('copy').textContent='Copy danh sách',1800)}
   catch(x){$('msg').textContent='Trình duyệt chặn copy, bạn chụp màn hình danh sách giúp mình nhé.'}
 });
-render();
+render();refresh();setInterval(refresh,4000);
 }
 </script>
 </body>
