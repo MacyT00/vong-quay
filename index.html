@@ -22,16 +22,16 @@ body{margin:0;color:var(--ink);font:17px/1.6 "Lora",Georgia,serif;overflow-x:cli
 background-color:#efe2c4;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' fill='%23efe2c4'/%3E%3Cpath d='M44 6 C54 22 66 34 82 44 C66 54 54 66 44 82 C34 66 22 54 6 44 C22 34 34 22 44 6Z' fill='%23d7c39a' opacity='.55'/%3E%3Ccircle cx='44' cy='44' r='9' fill='%23b8322a' opacity='.55'/%3E%3Ccircle cx='44' cy='44' r='4' fill='%23efe2c4'/%3E%3Cpath d='M0 0h14a14 14 0 0 1-14 14zM88 0v14a14 14 0 0 1-14-14zM0 88v-14a14 14 0 0 1 14 14zM88 88h-14a14 14 0 0 1 14-14z' fill='%232f5d57' opacity='.6'/%3E%3Cpath d='M44 20v48M20 44h48' stroke='%232f5d57' stroke-width='1.2' opacity='.35'/%3E%3C/svg%3E");background-size:88px 88px}
 .wrap{max-width:1080px;margin:0 auto}
-.sign{background:var(--teal);color:#f6ecd4;border-radius:14px;padding:18px clamp(18px,3vw,30px) 20px;box-shadow:0 0 0 4px #f6ecd4,0 0 0 7px var(--teal),0 12px 24px rgba(58,42,30,.35);max-width:720px;position:relative}
+.sign{background:var(--teal);color:#f6ecd4;border-radius:12px;padding:12px clamp(16px,2.5vw,24px) 14px;box-shadow:0 0 0 4px #f6ecd4,0 0 0 7px var(--teal),0 12px 24px rgba(58,42,30,.35);max-width:560px;position:relative}
 .sign::before,.sign::after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:#e8dcc0;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
 .sign::before{left:12px}.sign::after{right:12px}
-h1{font:400 clamp(36px,6vw,58px)/1.05 "Lobster",cursive;margin:0;letter-spacing:.5px;text-shadow:3px 3px 0 rgba(0,0,0,.25)}
-.sub{margin:8px 0 0;font-style:italic;color:#e8dcc0;font-size:17px}
-.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,52px);align-items:center;margin-top:34px}
-.wheelbox{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
+h1{font:400 clamp(28px,4vw,40px)/1.05 "Lobster",cursive;margin:0;letter-spacing:.5px;text-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.sub{margin:4px 0 0;font-style:italic;color:#e8dcc0;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);gap:clamp(22px,4vw,48px);align-items:center;margin-top:30px}
+.wheelbox{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto}
 .wheelbox>svg.tray{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(58,42,30,.4))}
 #rot{transform-origin:200px 200px;transform-box:view-box}
-.wheelbox .pin{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:42px;height:56px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.wheelbox .pin{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:50px;height:66px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .cal{background:var(--paper2);border-radius:6px 6px 10px 10px;box-shadow:0 10px 22px rgba(58,42,30,.3);overflow:hidden;position:relative}
 .cal-top{background:var(--red);color:#f6ecd4;text-align:center;padding:16px 12px 10px;font:400 24px "Lobster",cursive;position:relative}
 .cal-top::before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:120px;height:14px;background:radial-gradient(circle,#3a2a1e 3.5px,transparent 4px) 0 0/24px 14px repeat-x}
@@ -50,11 +50,12 @@ h1{font:400 clamp(36px,6vw,58px)/1.05 "Lobster",cursive;margin:0;letter-spacing:
 .btn{font:600 15px "Lora",serif;border:2px solid var(--teal);background:var(--paper2);color:var(--teal);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
 .btn:hover{background:var(--teal);color:#f6ecd4}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.item{position:relative;background:var(--paper2);border-radius:6px;padding:16px 18px 16px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 3px 0 rgba(58,42,30,.12),0 8px 16px rgba(58,42,30,.1);outline:1.5px dashed rgba(58,42,30,.35);outline-offset:-8px}
+.item{position:relative;background:var(--paper2);border-radius:6px;padding:16px 18px 16px 16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;box-shadow:0 3px 0 rgba(58,42,30,.12),0 8px 16px rgba(58,42,30,.1);outline:1.5px dashed rgba(58,42,30,.35);outline-offset:-8px}
 .item::before,.item::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
 .item::before{left:-8px}.item::after{right:-8px}
-.ico{width:64px;height:64px;background:#efe2c4;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(58,42,30,.15)}
-.ico svg{width:52px;height:52px}
+.ico{width:72px;height:72px;display:grid;place-items:center;transform:rotate(-6deg)}
+.item:nth-child(even) .ico{transform:rotate(5deg)}
+.ico svg{width:72px;height:72px;overflow:visible}
 .nm{font-weight:700;line-height:1.3;font-size:18px}
 .qty{white-space:nowrap;color:var(--red);font-style:italic}
 .note{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.5}
@@ -78,8 +79,8 @@ input{font:16px "Lora",serif;padding:10px 14px;border-radius:6px;border:2px soli
 .box{background:var(--paper2);border-radius:6px;padding:26px 24px 22px;width:min(100%,430px);box-shadow:0 20px 40px rgba(0,0,0,.35);outline:2px dashed rgba(58,42,30,.4);outline-offset:-10px;animation:pop .3s ease-out;text-align:center}
 @keyframes pop{from{transform:scale(.92) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
 .box .k{font:600 13px "Lora",serif;letter-spacing:2px;color:var(--teal);margin:0}
-.box .bico{width:96px;height:96px;margin:10px auto 0;background:#efe2c4;border-radius:50%;display:grid;place-items:center}
-.box .bico svg{width:78px;height:78px}
+.box .bico{width:110px;height:110px;margin:12px auto 0;display:grid;place-items:center;transform:rotate(-5deg)}
+.box .bico svg{width:110px;height:110px;overflow:visible}
 .box .res{font:400 clamp(30px,6vw,38px)/1.1 "Lobster",cursive;margin:8px 0 6px;color:var(--red)}
 .box .note{text-align:center}
 .box label{display:block;font-weight:700;margin:16px 0 6px;text-align:left}
@@ -94,6 +95,24 @@ input{font:16px "Lora",serif;padding:10px 14px;border-radius:6px;border:2px soli
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
+  <filter id="paper" x="-25%" y="-25%" width="150%" height="150%">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/>
+   <feDisplacementMap in="d" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+   <feFlood flood-color="#fffdf6"/><feComposite in2="rough" operator="in" result="pw"/>
+   <feOffset in="rough" dx="1.5" dy="3" result="so"/><feGaussianBlur in="so" stdDeviation="1.2" result="sb"/>
+   <feFlood flood-color="#3a2a1e" flood-opacity=".38"/><feComposite in2="sb" operator="in" result="sh"/>
+   <feMerge><feMergeNode in="sh"/><feMergeNode in="pw"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="paper2" x="-25%" y="-25%" width="150%" height="150%">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+   <feDisplacementMap in="d" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+   <feFlood flood-color="#fffdf6"/><feComposite in2="rough" operator="in" result="pw"/>
+   <feOffset in="rough" dx="1" dy="2" result="so"/><feGaussianBlur in="so" stdDeviation=".8" result="sb"/>
+   <feFlood flood-color="#3a2a1e" flood-opacity=".4"/><feComposite in2="sb" operator="in" result="sh"/>
+   <feMerge><feMergeNode in="sh"/><feMergeNode in="pw"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
   <symbol id="i-thit" viewBox="0 0 64 64">
    <g transform="rotate(-12 32 32)"><rect x="8" y="16" width="40" height="20" rx="5" fill="#f3d9c9" stroke="#3a2a1e" stroke-width="2"/><rect x="8" y="16" width="40" height="5" rx="2.5" fill="#c9875f"/><path d="M10 27h36" stroke="#e89a8c" stroke-width="4"/><path d="M10 32h36" stroke="#d97a6c" stroke-width="3"/></g>
    <g transform="rotate(8 32 32)"><rect x="16" y="30" width="40" height="20" rx="5" fill="#f3d9c9" stroke="#3a2a1e" stroke-width="2"/><rect x="16" y="30" width="40" height="5" rx="2.5" fill="#c9875f"/><path d="M18 41h36" stroke="#e89a8c" stroke-width="4"/><path d="M18 46h36" stroke="#d97a6c" stroke-width="3"/></g>
@@ -206,7 +225,7 @@ const ITEMS=[
  {id:'thit',name:'Thịt heo luộc',short:'Thịt luộc',qty:'2 kg',note:'Ba chỉ hoặc chân giò, luộc sẵn',c:'#f6ecd4'},
  {id:'banhtrang',name:'Bánh tráng cuốn',short:'Bánh tráng',qty:'',note:'Loại cuốn được, không cần nhúng nước càng tốt',c:'#e9a99a'},
  {id:'bun',name:'Bún tươi',short:'Bún tươi',qty:'',note:'',c:'#f6ecd4'},
- {id:'trung',name:'Trứng luộc',short:'Trứng',qty:'9 quả',note:'Luộc chín, cắt lát mỏng',c:'#9cc3b4'},
+ {id:'trung',name:'Trứng luộc',short:'Trứng',qty:'10 quả',note:'Luộc chín, cắt lát mỏng',c:'#9cc3b4'},
  {id:'rauthom',name:'Rau sống',short:'Rau sống',qty:'',note:'Xà lách và rau thơm các loại: húng quế, tía tô, diếp cá, húng lủi',c:'#f6ecd4'},
  {id:'nuocham',name:'Nước chấm mắm nêm',short:'Nước chấm',qty:'',note:'Mắm nêm pha với tỏi, ớt, đường, chanh hoặc thơm xay. Bạn pha thêm một chén nước mắm chua ngọt nếu có người ghi tên ở mục bên dưới.',c:'#e6c27a'},
  {id:'dualeo',name:'Dưa leo',short:'Dưa leo',qty:'',note:'Cắt sợi hoặc lát dài',c:'#f6ecd4'},
@@ -215,7 +234,7 @@ const ITEMS=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const ico=id=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const ico=id=>`<svg viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#paper)"><use href="#i-${id}"/></g></svg>`;
 const KEY='gom-do-thu-hai-v1';
 let state={assign:{},nomam:[]};
 try{const raw=localStorage.getItem(KEY);if(raw)state=JSON.parse(raw)}catch(e){}
@@ -231,8 +250,8 @@ function drawWheel(){
   g.innerHTML=f.map((it,i)=>{
     const a0=i*seg,a1=a0+seg,mid=a0+seg/2,[x0,y0]=pt(a0),[x1,y1]=pt(a1);
     const shape=n===1?`<circle cx="200" cy="200" r="${R}" fill="${it.c}" stroke="#3a2a1e" stroke-width="2"/>`:`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${seg>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${it.c}" stroke="#3a2a1e" stroke-width="2"/>`;
-    const fs=n>7?14:n>4?16:19,fl=n>1&&mid<180,ty=n===1?70:27,is=n>6?46:54,ir=n>6?80:90,iy=n===1?140:200-ir-is/2;
-    return shape+`<g transform="rotate(${mid} 200 200)"><use href="#i-${it.id}" x="${200-is/2}" y="${iy}" width="${is}" height="${is}"/><text x="200" y="${ty}" transform="rotate(${fl?-90:90} 200 ${ty})" text-anchor="${fl?'end':'start'}" dominant-baseline="middle" fill="#3a2a1e" font-size="${fs}" font-weight="700" font-family="Lora, Georgia, serif">${esc(it.short)}</text></g>`;
+    const fs=n>7?14:n>4?16:19,fl=n>1&&mid<180,ty=n===1?70:27,is=n>6?48:58,ir=n>6?72:86,iy=n===1?140:200-ir-is/2;
+    return shape+`<g transform="rotate(${mid} 200 200)"><g filter="url(#paper2)"><use href="#i-${it.id}" x="${200-is/2}" y="${iy}" width="${is}" height="${is}"/></g><text x="200" y="${ty}" transform="rotate(${fl?-90:90} 200 ${ty})" text-anchor="${fl?'end':'start'}" dominant-baseline="middle" fill="#3a2a1e" font-size="${fs}" font-weight="700" font-family="Lora, Georgia, serif">${esc(it.short)}</text></g>`;
   }).join('');
 }
 function renderList(){
