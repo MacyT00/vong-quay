@@ -3,99 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vòng quay gom đồ</title>
 <meta name="robots" content="noindex">
+<title>Vòng quay gom đồ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Lora:ital,wght@0,400;0,600;0,700;1,500&display=swap">
 <style>
 /*
-VOICE: dễ thương, vui, như một buổi picnic văn phòng.
-IDEA: khăn trải bàn caro picnic và nhãn dán retro dán lên hộp cơm.
-PICTURE: vòng quay pastel viền mực đen dày, bóng đổ cứng, kim hình trái tim.
-COLOUR and TYPE: kem bơ, đỏ cà chua, xanh bạc hà, vàng bơ, hồng đào; Baloo 2 + Be Vietnam Pro.
-LAYOUT: thẻ tiêu đề như sticker, vòng quay + nút, rồi danh sách món dạng thẻ dán.
+VOICE: hoài niệm, ấm áp, kiểu nhà bà ngày xưa.
+IDEA: gạch bông, bảng hiệu men, mâm men hoa, lịch bloc và tem phiếu thời bao cấp.
+PICTURE: vòng quay như cái mâm men có viền hoa, mỗi lát có hình món ăn vẽ tay.
+COLOUR and TYPE: xanh men cũ, đỏ son, vàng nghệ, kem giấy cũ; Lobster cho chữ bảng hiệu, Lora cho chữ đọc.
+LAYOUT: bảng hiệu trên nền gạch bông, mâm quay + tờ lịch bloc, rồi các tem phiếu món ăn.
 */
-:root{--cream:#fff4e0;--ink:#2b2118;--tomato:#ff6b5b;--mint:#7fd6b0;--butter:#ffd166;--sky:#8ecae6;--pink:#f7a1c4;--card:#fffaf0;--mute:#6b5a4a}
+:root{--paper:#f4e8cf;--paper2:#fbf3e2;--ink:#3a2a1e;--teal:#2f5d57;--teal2:#4f8a7c;--red:#b8322a;--mustard:#d9a441;--rose:#e9a99a;--mute:#6e5a46}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
-background-color:var(--cream);background-image:radial-gradient(rgba(43,33,24,.12) 1.2px,transparent 1.4px);background-size:18px 18px}
-.top{padding:clamp(18px,3vw,36px) max(4vw,14px) clamp(26px,4vw,48px);
-background:repeating-linear-gradient(0deg,rgba(255,107,91,.16) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(255,107,91,.16) 0 22px,transparent 22px 44px),#fff;border-bottom:3px solid var(--ink)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Lora",Georgia,serif;overflow-x:clip;background:var(--paper)}
+.tiles{padding:clamp(20px,3.5vw,40px) max(4vw,14px) clamp(28px,4vw,52px);border-bottom:6px double var(--teal);
+background-color:#efe2c4;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' fill='%23efe2c4'/%3E%3Cpath d='M44 6 C54 22 66 34 82 44 C66 54 54 66 44 82 C34 66 22 54 6 44 C22 34 34 22 44 6Z' fill='%23d7c39a' opacity='.55'/%3E%3Ccircle cx='44' cy='44' r='9' fill='%23b8322a' opacity='.55'/%3E%3Ccircle cx='44' cy='44' r='4' fill='%23efe2c4'/%3E%3Cpath d='M0 0h14a14 14 0 0 1-14 14zM88 0v14a14 14 0 0 1-14-14zM0 88v-14a14 14 0 0 1 14 14zM88 88h-14a14 14 0 0 1 14-14z' fill='%232f5d57' opacity='.6'/%3E%3Cpath d='M44 20v48M20 44h48' stroke='%232f5d57' stroke-width='1.2' opacity='.35'/%3E%3C/svg%3E");background-size:88px 88px}
 .wrap{max-width:1080px;margin:0 auto}
-.title{display:inline-block;background:var(--butter);border:3px solid var(--ink);border-radius:22px;padding:12px 22px 14px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.2deg);max-width:100%}
-h1{font:800 clamp(30px,5vw,48px)/1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0}
-.sub{margin:14px 0 0;max-width:620px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:500}
-.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:26px}
-.wheelbox{position:relative;width:min(100%,390px);aspect-ratio:1;margin:0 auto}
-.wheelbox>svg{width:100%;height:100%;display:block;filter:drop-shadow(7px 7px 0 var(--ink))}
+.sign{background:var(--teal);color:#f6ecd4;border-radius:14px;padding:18px clamp(18px,3vw,30px) 20px;box-shadow:0 0 0 4px #f6ecd4,0 0 0 7px var(--teal),0 12px 24px rgba(58,42,30,.35);max-width:720px;position:relative}
+.sign::before,.sign::after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:#e8dcc0;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.sign::before{left:12px}.sign::after{right:12px}
+h1{font:400 clamp(36px,6vw,58px)/1.05 "Lobster",cursive;margin:0;letter-spacing:.5px;text-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.sub{margin:8px 0 0;font-style:italic;color:#e8dcc0;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,52px);align-items:center;margin-top:34px}
+.wheelbox{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
+.wheelbox>svg.tray{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(58,42,30,.4))}
 #rot{transform-origin:200px 200px;transform-box:view-box}
-.wheelbox .pin{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:44px;height:48px;z-index:2;filter:drop-shadow(3px 3px 0 var(--ink))}
-.side{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
-.side h2{font:800 26px/1.1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 8px}
-.side p{margin:0 0 18px;color:var(--mute)}
-.big{font:800 22px "Baloo 2","Be Vietnam Pro",sans-serif;border:3px solid var(--ink);border-radius:999px;padding:12px 38px;min-height:56px;background:var(--tomato);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
-.big:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
-.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.wheelbox .pin{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:42px;height:56px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.cal{background:var(--paper2);border-radius:6px 6px 10px 10px;box-shadow:0 10px 22px rgba(58,42,30,.3);overflow:hidden;position:relative}
+.cal-top{background:var(--red);color:#f6ecd4;text-align:center;padding:16px 12px 10px;font:400 24px "Lobster",cursive;position:relative}
+.cal-top::before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:120px;height:14px;background:radial-gradient(circle,#3a2a1e 3.5px,transparent 4px) 0 0/24px 14px repeat-x}
+.cal-body{padding:20px 22px 22px;text-align:center;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,42,30,.07) 31px 32px)}
+.cal-body h2{font:700 24px/1.2 "Lora",serif;margin:0 0 8px}
+.cal-body p{margin:0 0 18px;color:var(--mute);font-size:16px}
+.big{font:400 26px "Lobster",cursive;border:0;border-radius:999px;padding:10px 42px 12px;min-height:56px;background:var(--red);color:#f6ecd4;cursor:pointer;box-shadow:0 0 0 3px #f6ecd4,0 0 0 5px var(--red),0 6px 0 5px #7d1f19;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(4px);box-shadow:0 0 0 3px #f6ecd4,0 0 0 5px var(--red),0 2px 0 5px #7d1f19}
 .big:disabled{opacity:.5;cursor:default;transform:none}
-.big:focus-visible,.btn:focus-visible,input:focus-visible,.x:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.count{display:inline-block;margin-top:16px;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
-.msg{min-height:24px;margin-top:12px;font-size:15px;font-weight:600;color:#b8362a}
-.band{padding:clamp(28px,4vw,52px) max(4vw,14px)}
-.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
-.head h2{font:800 30px/1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0;background:var(--pink);border:3px solid var(--ink);border-radius:16px;padding:6px 16px 4px;box-shadow:4px 4px 0 var(--ink);transform:rotate(.8deg)}
-.btn{font:700 15px "Be Vietnam Pro",sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
-.item{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:start;box-shadow:4px 4px 0 var(--ink)}
-.dot{width:18px;height:18px;border-radius:50%;margin-top:3px;border:2px solid var(--ink)}
-.nm{font-weight:800;line-height:1.3;font-size:17px}
-.qty{white-space:nowrap;background:var(--butter);border:1.5px solid var(--ink);border-radius:8px;padding:0 6px;font-size:14px}
-.note{font-size:14px;color:var(--mute);margin-top:3px}
-.who{display:inline-block;margin-top:10px;font-weight:800;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
-.who.empty{background:transparent;border-style:dashed;color:var(--mute);font-weight:600}
-.x{font:600 13px "Be Vietnam Pro",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
-.nomam{margin-top:22px;background:#fff;border:2.5px dashed var(--ink);border-radius:18px;padding:18px}
-.nomam h3{font:800 22px/1.1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 6px}
+.big:focus-visible,.btn:focus-visible,input:focus-visible,.x:focus-visible,.chip button:focus-visible{outline:3px solid var(--mustard);outline-offset:4px}
+.count{margin-top:20px;font-style:italic;color:var(--teal);font-weight:600}
+.msg{min-height:24px;margin-top:8px;font-size:15px;font-weight:600;color:var(--red)}
+.band{padding:clamp(30px,4vw,56px) max(4vw,14px)}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.head h2{font:400 clamp(30px,4vw,40px)/1 "Lobster",cursive;margin:0;color:var(--teal)}
+.btn{font:600 15px "Lora",serif;border:2px solid var(--teal);background:var(--paper2);color:var(--teal);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:hover{background:var(--teal);color:#f6ecd4}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.item{position:relative;background:var(--paper2);border-radius:6px;padding:16px 18px 16px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 3px 0 rgba(58,42,30,.12),0 8px 16px rgba(58,42,30,.1);outline:1.5px dashed rgba(58,42,30,.35);outline-offset:-8px}
+.item::before,.item::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.item::before{left:-8px}.item::after{right:-8px}
+.ico{width:64px;height:64px;background:#efe2c4;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(58,42,30,.15)}
+.ico svg{width:52px;height:52px}
+.nm{font-weight:700;line-height:1.3;font-size:18px}
+.qty{white-space:nowrap;color:var(--red);font-style:italic}
+.note{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+.whorow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stamp{display:inline-block;color:var(--red);border:2.5px solid var(--red);border-radius:6px;padding:1px 10px;font-weight:700;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px var(--paper2),inset 0 0 0 3px rgba(184,50,42,.5);letter-spacing:.3px}
+.stamp.empty{color:var(--mute);border-color:rgba(58,42,30,.35);box-shadow:none;transform:none;font-weight:500;font-style:italic;border-style:dashed}
+.x{font:500 14px "Lora",serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.nomam{margin-top:28px;background:var(--paper2);border-radius:8px;padding:20px 22px;border-left:8px solid var(--mustard);box-shadow:0 8px 16px rgba(58,42,30,.1)}
+.nomam h3{font:400 28px/1.1 "Lobster",cursive;margin:0 0 6px;color:var(--teal)}
 .nomam p{margin:0 0 12px;color:var(--mute)}
 .nmrow{display:flex;gap:10px;flex-wrap:wrap}
-input{font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);min-height:46px}
+input{font:16px "Lora",serif;padding:10px 14px;border-radius:6px;border:2px solid rgba(58,42,30,.35);background:#fffaf0;color:var(--ink);min-height:46px}
 .nmrow input{flex:1 1 200px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:2px;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:2px 2px 2px 12px;font-weight:700}
+.chip{display:inline-flex;align-items:center;background:var(--rose);color:var(--ink);border-radius:999px;padding:2px 2px 2px 14px;font-weight:600}
 .chip button{border:0;background:none;color:inherit;font-size:20px;width:36px;height:36px;cursor:pointer;border-radius:50%}
 #nmMsg{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}
-.foot{font-size:14px;color:var(--mute);margin-top:20px}
-.dlg{position:fixed;inset:0;background:rgba(43,33,24,.45);display:none;place-items:center;padding:16px;z-index:10}
+.foot{font-size:14px;color:var(--mute);margin-top:22px;font-style:italic}
+.dlg{position:fixed;inset:0;background:rgba(58,42,30,.55);display:none;place-items:center;padding:16px;z-index:10}
 .dlg.on{display:grid}
-.box{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:24px;width:min(100%,420px);box-shadow:8px 8px 0 var(--ink);animation:pop .25s ease-out}
-@keyframes pop{from{transform:scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
-.box .k{font-size:14px;color:var(--mute);margin:0;font-weight:600}
-.box .res{font:800 clamp(28px,6vw,36px)/1.05 "Baloo 2","Be Vietnam Pro",sans-serif;margin:6px 0 8px;color:var(--tomato)}
-.box label{display:block;font-weight:700;margin:16px 0 6px}
+.box{background:var(--paper2);border-radius:6px;padding:26px 24px 22px;width:min(100%,430px);box-shadow:0 20px 40px rgba(0,0,0,.35);outline:2px dashed rgba(58,42,30,.4);outline-offset:-10px;animation:pop .3s ease-out;text-align:center}
+@keyframes pop{from{transform:scale(.92) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.box .k{font:600 13px "Lora",serif;letter-spacing:2px;color:var(--teal);margin:0}
+.box .bico{width:96px;height:96px;margin:10px auto 0;background:#efe2c4;border-radius:50%;display:grid;place-items:center}
+.box .bico svg{width:78px;height:78px}
+.box .res{font:400 clamp(30px,6vw,38px)/1.1 "Lobster",cursive;margin:8px 0 6px;color:var(--red)}
+.box .note{text-align:center}
+.box label{display:block;font-weight:700;margin:16px 0 6px;text-align:left}
 .box input{width:100%}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.row .big{font-size:18px;padding:10px 22px;min-height:48px;flex:1}
-.err{color:#b8362a;font-size:14px;min-height:20px;margin-top:6px}
-@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.side{text-align:center}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.row .big{font-size:22px;padding:8px 28px 10px;min-height:50px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px;text-align:left}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#rot{transition:none!important}.box{animation:none}}
 </style>
 </head>
 <body>
-<main id="app">
-  <section class="top"><div class="wrap">
-    <div class="title"><h1>Gom đồ ăn thứ Hai</h1></div>
-    <p class="sub">Thứ Hai này team mình 9 người cùng ăn bánh tráng cuốn thịt heo. Mỗi người sẽ mang một món.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-thit" viewBox="0 0 64 64">
+   <g transform="rotate(-12 32 32)"><rect x="8" y="16" width="40" height="20" rx="5" fill="#f3d9c9" stroke="#3a2a1e" stroke-width="2"/><rect x="8" y="16" width="40" height="5" rx="2.5" fill="#c9875f"/><path d="M10 27h36" stroke="#e89a8c" stroke-width="4"/><path d="M10 32h36" stroke="#d97a6c" stroke-width="3"/></g>
+   <g transform="rotate(8 32 32)"><rect x="16" y="30" width="40" height="20" rx="5" fill="#f3d9c9" stroke="#3a2a1e" stroke-width="2"/><rect x="16" y="30" width="40" height="5" rx="2.5" fill="#c9875f"/><path d="M18 41h36" stroke="#e89a8c" stroke-width="4"/><path d="M18 46h36" stroke="#d97a6c" stroke-width="3"/></g>
+  </symbol>
+  <symbol id="i-banhtrang" viewBox="0 0 64 64">
+   <circle cx="34" cy="34" r="24" fill="#e8d6ae" stroke="#3a2a1e" stroke-width="2"/>
+   <circle cx="30" cy="30" r="24" fill="#fbf1dc" stroke="#3a2a1e" stroke-width="2"/>
+   <g stroke="#d8c39a" stroke-width="1"><path d="M12 22l36 20M10 32l36 20M16 14l34 20M22 10l28 16"/><path d="M14 42l30-28M10 34l26-24M20 50l32-28M28 54l26-22"/></g>
+  </symbol>
+  <symbol id="i-bun" viewBox="0 0 64 64">
+   <path d="M6 30h52c0 16-11 26-26 26S6 46 6 30z" fill="#4f8a7c" stroke="#3a2a1e" stroke-width="2"/>
+   <path d="M10 36c8 3 36 3 44 0" stroke="#f6ecd4" stroke-width="2" fill="none"/>
+   <path d="M8 30c2-10 10-16 24-16s22 6 24 16" fill="#fffaf0" stroke="#3a2a1e" stroke-width="2"/>
+   <g fill="none" stroke="#d8c8a8" stroke-width="1.6" stroke-linecap="round"><path d="M14 27c4-4 6 2 10-2s6 2 10-2 6 2 10-2 4 2 6 0"/><path d="M16 22c4-4 6 2 10-2s6 2 10-2 6 2 8 0"/><path d="M22 18c3-3 5 1 8-1s5 1 8-1"/></g>
+  </symbol>
+  <symbol id="i-trung" viewBox="0 0 64 64">
+   <ellipse cx="24" cy="36" rx="16" ry="20" fill="#fffaf0" stroke="#3a2a1e" stroke-width="2" transform="rotate(-15 24 36)"/>
+   <circle cx="24" cy="37" r="8" fill="#f2b43c"/>
+   <ellipse cx="44" cy="32" rx="14" ry="18" fill="#fffaf0" stroke="#3a2a1e" stroke-width="2" transform="rotate(15 44 32)"/>
+   <circle cx="44" cy="33" r="7" fill="#f2b43c"/><circle cx="42" cy="31" r="2" fill="#fbe3a6"/>
+  </symbol>
+  <symbol id="i-rauthom" viewBox="0 0 64 64">
+   <path d="M32 58C14 52 6 36 12 20c6 8 10 8 12 2 4 6 8 6 8-4 0 10 4 10 8 4 2 6 6 6 12-2 6 16-2 32-20 38z" fill="#7fae5a" stroke="#3a2a1e" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M32 58V24M32 46l-10-10M32 40l9-9M32 50l12-8" stroke="#cfe4a6" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <g fill="#3f7a46" stroke="#3a2a1e" stroke-width="1.5"><ellipse cx="50" cy="14" rx="5" ry="8" transform="rotate(30 50 14)"/><ellipse cx="14" cy="12" rx="4.5" ry="7.5" transform="rotate(-30 14 12)"/></g>
+  </symbol>
+  <symbol id="i-nuocham" viewBox="0 0 64 64">
+   <ellipse cx="32" cy="28" rx="26" ry="8" fill="#fffaf0" stroke="#3a2a1e" stroke-width="2"/>
+   <path d="M6 28c0 14 12 24 26 24s26-10 26-24" fill="#fffaf0" stroke="#3a2a1e" stroke-width="2"/>
+   <path d="M10 36c6 2 38 2 44 0" stroke="#4f8a7c" stroke-width="3" fill="none"/>
+   <ellipse cx="32" cy="28" rx="21" ry="5.5" fill="#9a6a3c"/>
+   <circle cx="24" cy="27" r="2.6" fill="#d9412f"/><circle cx="36" cy="29" r="2.2" fill="#d9412f"/><circle cx="41" cy="26.5" r="1.6" fill="#f6ecd4"/><circle cx="29" cy="25.5" r="1.4" fill="#f6ecd4"/>
+   <path d="M46 10l-8 16" stroke="#d9412f" stroke-width="5" stroke-linecap="round"/><path d="M46 10l3-4" stroke="#4f8a7c" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-dualeo" viewBox="0 0 64 64">
+   <rect x="4" y="22" width="40" height="18" rx="9" fill="#4e7d3a" stroke="#3a2a1e" stroke-width="2" transform="rotate(-20 24 31)"/>
+   <circle cx="42" cy="40" r="16" fill="#4e7d3a" stroke="#3a2a1e" stroke-width="2"/>
+   <circle cx="42" cy="40" r="13" fill="#cfe4a6"/>
+   <g fill="#f6ecd4"><ellipse cx="42" cy="34" rx="1.6" ry="2.6"/><ellipse cx="47" cy="38" rx="2.6" ry="1.6"/><ellipse cx="45" cy="45" rx="1.6" ry="2.6" transform="rotate(40 45 45)"/><ellipse cx="38" cy="45" rx="1.6" ry="2.6" transform="rotate(-40 38 45)"/><ellipse cx="37" cy="38" rx="2.6" ry="1.6"/></g>
+  </symbol>
+  <symbol id="i-nuocuong" viewBox="0 0 64 64">
+   <path d="M16 10h32l-4 46c0 2-2 4-4 4H24c-2 0-4-2-4-4z" fill="#fffaf0" fill-opacity=".7" stroke="#3a2a1e" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M18.4 24h27.2l-3 32c0 1.5-1.3 2.5-2.8 2.5H24.2c-1.5 0-2.8-1-2.8-2.5z" fill="#c98a3a"/>
+   <g fill="#f3f7f6" stroke="#3a2a1e" stroke-width="1.2" opacity=".95"><rect x="22" y="20" width="10" height="10" rx="2" transform="rotate(-12 27 25)"/><rect x="33" y="24" width="9" height="9" rx="2" transform="rotate(14 37 28)"/><rect x="26" y="34" width="9" height="9" rx="2" transform="rotate(6 30 38)"/></g>
+   <path d="M40 4l-6 30" stroke="#b8322a" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-traicay" viewBox="0 0 64 64">
+   <path d="M4 22a28 28 0 0 0 56 0z" fill="#3f7a46" stroke="#3a2a1e" stroke-width="2"/>
+   <path d="M8 22a24 24 0 0 0 48 0z" fill="#cfe4a6"/>
+   <path d="M11 22a21 21 0 0 0 42 0z" fill="#e0574a"/>
+   <g fill="#3a2a1e"><ellipse cx="22" cy="30" rx="1.6" ry="2.6"/><ellipse cx="32" cy="34" rx="1.6" ry="2.6"/><ellipse cx="42" cy="30" rx="1.6" ry="2.6"/><ellipse cx="27" cy="38" rx="1.4" ry="2.2"/><ellipse cx="37" cy="38" rx="1.4" ry="2.2"/></g>
+  </symbol>
+ </defs>
+</svg>
+<main>
+  <section class="tiles"><div class="wrap">
+    <div class="sign">
+      <h1>Gom đồ ăn thứ Hai</h1>
+      <p class="sub">Thứ Hai này team mình 9 người cùng ăn bánh tráng cuốn thịt heo. Mỗi người sẽ mang một món.</p>
+    </div>
     <div class="stage">
-      <div class="wheelbox" id="wheelbox">
-        <svg class="pin" viewBox="0 0 44 48" aria-hidden="true"><path d="M22 45 C10 34 3 26 3 16 C3 9 8 4 14 4 C18 4 20.5 6 22 9 C23.5 6 26 4 30 4 C36 4 41 9 41 16 C41 26 34 34 22 45 Z" fill="#ff6b5b" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/><ellipse cx="13" cy="14" rx="3.5" ry="2.5" fill="#fff" opacity=".85"/></svg>
-        <svg viewBox="0 0 400 400" role="img" aria-label="Vòng quay các món còn lại"><g id="rot"></g><circle cx="200" cy="200" r="30" fill="#ffd166" stroke="#2b2118" stroke-width="4"/><circle cx="191" cy="194" r="3.5" fill="#2b2118"/><circle cx="209" cy="194" r="3.5" fill="#2b2118"/><path d="M190 206 Q200 214 210 206" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="wheelbox">
+        <svg class="pin" viewBox="0 0 42 56" aria-hidden="true"><path d="M21 54 L6 22 A16 16 0 1 1 36 22 Z" fill="#b8322a" stroke="#f6ecd4" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="17" r="6" fill="#d9a441" stroke="#f6ecd4" stroke-width="2"/></svg>
+        <svg class="tray" viewBox="0 0 400 400" role="img" aria-label="Vòng quay các món còn lại">
+          <defs><pattern id="rim" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#2f5d57"/><circle cx="14" cy="14" r="5" fill="#e9a99a"/><circle cx="14" cy="14" r="2" fill="#d9a441"/><circle cx="0" cy="0" r="3" fill="#f6ecd4"/><circle cx="28" cy="28" r="3" fill="#f6ecd4"/></pattern></defs>
+          <circle cx="200" cy="200" r="198" fill="url(#rim)"/>
+          <circle cx="200" cy="200" r="198" fill="none" stroke="#f6ecd4" stroke-width="3"/>
+          <g id="rot"></g>
+          <circle cx="200" cy="200" r="34" fill="#f6ecd4" stroke="#2f5d57" stroke-width="5"/>
+          <path d="M200 176c4 10 10 14 20 16-10 4-16 10-20 20-4-10-10-16-20-20 10-2 16-6 20-16z" fill="#b8322a"/>
+          <circle cx="200" cy="200" r="5" fill="#d9a441"/>
+        </svg>
       </div>
-      <div class="side">
-        <h2 id="sideTitle">Tới lượt bạn quay</h2>
-        <p id="sideText">Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.</p>
-        <button class="big" id="spin" type="button">Quay!</button>
-        <div class="count" id="count"></div>
-        <div class="msg" id="msg" role="status"></div>
+      <div class="cal">
+        <div class="cal-top">Tờ lịch hôm nay</div>
+        <div class="cal-body">
+          <h2 id="sideTitle">Tới lượt bạn quay</h2>
+          <p id="sideText">Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.</p>
+          <button class="big" id="spin" type="button">Quay!</button>
+          <div class="count" id="count"></div>
+          <div class="msg" id="msg" role="status"></div>
+        </div>
       </div>
     </div>
   </div></section>
@@ -103,12 +183,13 @@ input{font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:12px
     <div class="head"><h2>Ai mang món gì?</h2><button class="btn" id="copy" type="button">Copy danh sách</button></div>
     <ul class="list" id="list"></ul>
     <div class="nomam"><h3>Ai không ăn được mắm nêm?</h3><p>Nếu bạn không ăn được mắm nêm, bạn ghi tên vào đây. Người mang nước chấm sẽ pha thêm một chén nước mắm chua ngọt cho bạn.</p><form id="nmForm" class="nmrow"><input id="nmName" maxlength="40" placeholder="Tên bạn" aria-label="Tên người không ăn được mắm nêm"><button class="btn" type="submit">Thêm tên</button></form><div id="nmList" class="chips"></div><div id="nmMsg" role="status"></div></div>
-    <p class="foot">Kết quả được lưu trên máy đang mở file này. Nếu bạn lỡ ghi nhầm, bạn bấm "Xoá" để món đó quay lại vòng quay.</p>
+    <p class="foot">Kết quả được lưu trên máy đang mở trang này. Nếu bạn lỡ ghi nhầm, bạn bấm "Xoá" để món đó quay lại vòng quay.</p>
   </div></section>
 </main>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="resName">
   <div class="box">
-    <p class="k">Bạn sẽ mang món:</p>
+    <p class="k">PHIẾU NHẬN MÓN</p>
+    <div class="bico" id="resIco"></div>
     <div class="res" id="resName"></div>
     <div class="note" id="resNote"></div>
     <form id="form">
@@ -119,21 +200,22 @@ input{font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:12px
     </form>
   </div>
 </div>
-<script id="appjs">
+<script>
 {
 const ITEMS=[
- {id:'thit',name:'Thịt heo luộc',short:'Thịt luộc',qty:'2 kg',note:'Ba chỉ hoặc chân giò, luộc sẵn',c:'#ff6b5b'},
- {id:'banhtrang',name:'Bánh tráng cuốn',short:'Bánh tráng',qty:'',note:'Loại cuốn được, không cần nhúng nước càng tốt',c:'#fff4e0'},
- {id:'bun',name:'Bún tươi',short:'Bún tươi',qty:'',note:'',c:'#7fd6b0'},
- {id:'trung',name:'Trứng luộc',short:'Trứng',qty:'9 quả',note:'Luộc chín, cắt lát mỏng',c:'#ffd166'},
- {id:'rauthom',name:'Rau sống',short:'Rau sống',qty:'',note:'Xà lách và rau thơm các loại: húng quế, tía tô, diếp cá, húng lủi',c:'#b5e48c'},
- {id:'nuocham',name:'Nước chấm mắm nêm',short:'Nước chấm',qty:'',note:'Mắm nêm pha với tỏi, ớt, đường, chanh hoặc thơm xay. Bạn pha thêm một chén nước mắm chua ngọt nếu có người ghi tên ở mục bên dưới.',c:'#c08552'},
- {id:'dualeo',name:'Dưa leo',short:'Dưa leo',qty:'',note:'Cắt sợi hoặc lát dài',c:'#8ecae6'},
- {id:'nuocuong',name:'Nước uống và đá',short:'Nước uống',qty:'',note:'Trà đá hoặc nước ngọt đủ cho 9 người, kèm đá và ly',c:'#ffb38a'},
- {id:'traicay',name:'Trái cây tráng miệng',short:'Trái cây',qty:'',note:'Gọt sẵn, ví dụ dưa hấu, xoài hoặc ổi',c:'#f7a1c4'}
+ {id:'thit',name:'Thịt heo luộc',short:'Thịt luộc',qty:'2 kg',note:'Ba chỉ hoặc chân giò, luộc sẵn',c:'#f6ecd4'},
+ {id:'banhtrang',name:'Bánh tráng cuốn',short:'Bánh tráng',qty:'',note:'Loại cuốn được, không cần nhúng nước càng tốt',c:'#e9a99a'},
+ {id:'bun',name:'Bún tươi',short:'Bún tươi',qty:'',note:'',c:'#f6ecd4'},
+ {id:'trung',name:'Trứng luộc',short:'Trứng',qty:'9 quả',note:'Luộc chín, cắt lát mỏng',c:'#9cc3b4'},
+ {id:'rauthom',name:'Rau sống',short:'Rau sống',qty:'',note:'Xà lách và rau thơm các loại: húng quế, tía tô, diếp cá, húng lủi',c:'#f6ecd4'},
+ {id:'nuocham',name:'Nước chấm mắm nêm',short:'Nước chấm',qty:'',note:'Mắm nêm pha với tỏi, ớt, đường, chanh hoặc thơm xay. Bạn pha thêm một chén nước mắm chua ngọt nếu có người ghi tên ở mục bên dưới.',c:'#e6c27a'},
+ {id:'dualeo',name:'Dưa leo',short:'Dưa leo',qty:'',note:'Cắt sợi hoặc lát dài',c:'#f6ecd4'},
+ {id:'nuocuong',name:'Nước uống và đá',short:'Nước uống',qty:'',note:'Trà đá hoặc nước ngọt đủ cho 9 người, kèm đá và ly',c:'#e9a99a'},
+ {id:'traicay',name:'Trái cây tráng miệng',short:'Trái cây',qty:'',note:'Gọt sẵn, ví dụ dưa hấu, xoài hoặc ổi',c:'#9cc3b4'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const ico=id=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const KEY='gom-do-thu-hai-v1';
 let state={assign:{},nomam:[]};
 try{const raw=localStorage.getItem(KEY);if(raw)state=JSON.parse(raw)}catch(e){}
@@ -141,23 +223,22 @@ state.assign=state.assign||{};state.nomam=Array.isArray(state.nomam)?state.nomam
 const free=()=>ITEMS.filter(i=>!state.assign[i.id]);
 let rot=0,spinning=false,picked=null;
 
-function textColor(c){const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return '#2b2118'}
 function drawWheel(){
   const f=free(),g=$('rot');rot=0;g.style.transition='none';g.style.transform='rotate(0deg)';
-  if(!f.length){g.innerHTML='<circle cx="200" cy="200" r="190" fill="#7fd6b0" stroke="#2b2118" stroke-width="5"/><text x="200" y="140" text-anchor="middle" fill="#2b2118" font-size="30" font-weight="800" font-family="Baloo 2, sans-serif">Đã chia xong!</text>';return}
-  const n=f.length,seg=360/n,R=190;
+  if(!f.length){g.innerHTML='<circle cx="200" cy="200" r="178" fill="#f6ecd4" stroke="#3a2a1e" stroke-width="2"/><text x="200" y="128" text-anchor="middle" fill="#b8322a" font-size="34" font-family="Lobster, cursive">Đã chia xong!</text>';return}
+  const n=f.length,seg=360/n,R=178;
   const pt=a=>{const r=(a-90)*Math.PI/180;return[200+R*Math.cos(r),200+R*Math.sin(r)]};
   g.innerHTML=f.map((it,i)=>{
-    const a0=i*seg,a1=a0+seg,mid=a0+seg/2,[x0,y0]=pt(a0),[x1,y1]=pt(a1),tc=textColor(it.c);
-    const shape=n===1?`<circle cx="200" cy="200" r="${R}" fill="${it.c}"/>`:`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${seg>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${it.c}" stroke="#2b2118" stroke-width="3"/>`;
-    const fs=n>7?18:n>4?20:23,fl=n>1&&mid<180,ty=n===1?120:48;
-    return shape+`<g transform="rotate(${mid} 200 200)"><text x="200" y="${ty}" transform="rotate(${fl?-90:90} 200 ${ty})" text-anchor="${fl?'end':'start'}" dominant-baseline="middle" fill="${tc}" font-size="${fs}" font-weight="800" font-family="Baloo 2, Be Vietnam Pro, sans-serif">${esc(it.short)}</text></g>`;
-  }).join('')+`<circle cx="200" cy="200" r="${R}" fill="none" stroke="#2b2118" stroke-width="5"/>`;
+    const a0=i*seg,a1=a0+seg,mid=a0+seg/2,[x0,y0]=pt(a0),[x1,y1]=pt(a1);
+    const shape=n===1?`<circle cx="200" cy="200" r="${R}" fill="${it.c}" stroke="#3a2a1e" stroke-width="2"/>`:`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${seg>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${it.c}" stroke="#3a2a1e" stroke-width="2"/>`;
+    const fs=n>7?14:n>4?16:19,fl=n>1&&mid<180,ty=n===1?70:27,is=n>6?46:54,ir=n>6?80:90,iy=n===1?140:200-ir-is/2;
+    return shape+`<g transform="rotate(${mid} 200 200)"><use href="#i-${it.id}" x="${200-is/2}" y="${iy}" width="${is}" height="${is}"/><text x="200" y="${ty}" transform="rotate(${fl?-90:90} 200 ${ty})" text-anchor="${fl?'end':'start'}" dominant-baseline="middle" fill="#3a2a1e" font-size="${fs}" font-weight="700" font-family="Lora, Georgia, serif">${esc(it.short)}</text></g>`;
+  }).join('');
 }
 function renderList(){
   $('list').innerHTML=ITEMS.map(it=>{
     const w=state.assign[it.id];
-    return `<li class="item"><span class="dot" style="background:${it.c}"></span><div><div class="nm">${esc(it.name)}${it.qty?` · <span class="qty">${esc(it.qty)}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}<div class="who ${w?'':'empty'}">${w?esc(w):'Chưa có ai nhận món này'}</div></div>${w?`<button class="x" type="button" data-del="${it.id}">Xoá</button>`:'<span></span>'}</li>`;
+    return `<li class="item"><div class="ico">${ico(it.id)}</div><div><div class="nm">${esc(it.name)}${it.qty?` · <span class="qty">${esc(it.qty)}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}<div class="whorow">${w?`<span class="stamp">${esc(w)}</span><button class="x" type="button" data-del="${it.id}">Xoá</button>`:'<span class="stamp empty">Chưa có ai nhận</span>'}</div></div></li>`;
   }).join('');
   const left=free().length;
   $('count').textContent=left?`Hiện còn ${left} trên 9 món chưa có người nhận.`:'Cả 9 món đều đã có người nhận.';
@@ -165,15 +246,11 @@ function renderList(){
   $('sideTitle').textContent=left?'Tới lượt bạn quay':'Cả team đã chia xong, hẹn gặp nhau thứ Hai!';
   $('sideText').textContent=left?'Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.':'Bạn xem danh sách bên dưới. Bạn bấm "Copy danh sách" để gửi vào nhóm chat.';
 }
-function render(){drawWheel();renderList();renderNomam()}
 function renderNomam(){const l=state.nomam;$('nmList').innerHTML=l.length?l.map((n,i)=>`<span class="chip">${esc(n)}<button type="button" data-nm="${i}" aria-label="Bỏ tên ${esc(n)}">×</button></span>`).join(''):'<span class="note">Hiện chưa có ai ghi tên.</span>'}
-$('nmForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('nmName').value.trim().replace(/\s+/g,' ');if(!n)return;$('nmName').value='';if(state.nomam.some(x=>x.toLowerCase()===n.toLowerCase())){$('nmMsg').textContent=`Tên ${n} đã có trong danh sách rồi.`;return}state={...state,nomam:[...state.nomam,n]};render();await save(state,`Đã ghi chú: ${n} không ăn được mắm nêm.`);$('nmMsg').textContent=$('msg').textContent});
-$('nmList').addEventListener('click',async e=>{const b=e.target.closest('[data-nm]');if(!b)return;const l=[...state.nomam];l.splice(+b.dataset.nm,1);state={...state,nomam:l};render();await save(state,'Đã bỏ tên khỏi ghi chú mắm nêm.');$('nmMsg').textContent=$('msg').textContent});
-
-async function save(next,okMsg){
-  try{localStorage.setItem(KEY,JSON.stringify(next));$('msg').textContent=okMsg||'Đã lưu.'}
-  catch(e){$('msg').textContent=okMsg||'Đã ghi nhận.'}
-  return true;
+function render(){drawWheel();renderList();renderNomam()}
+function save(okMsg,target){
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  $(target||'msg').textContent=okMsg;
 }
 
 $('spin').addEventListener('click',()=>{
@@ -187,42 +264,47 @@ $('spin').addEventListener('click',()=>{
   setTimeout(()=>{spinning=false;picked=f[k];openDlg()},reduce?150:4300);
 });
 function openDlg(){
+  $('resIco').innerHTML=ico(picked.id);
   $('resName').textContent=picked.name+(picked.qty?' · '+picked.qty:'');
   $('resNote').textContent=picked.note||'';$('err').textContent='';
   try{$('who').value=localStorage.getItem('gom-name')||''}catch(e){}
   $('dlg').classList.add('on');setTimeout(()=>$('who').focus(),50);
 }
 function closeDlg(){$('dlg').classList.remove('on');picked=null;$('spin').disabled=!free().length}
-$('cancel').addEventListener('click',closeDlg);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dlg').classList.contains('on'))closeDlg()});
-$('form').addEventListener('submit',async e=>{
+$('cancel').addEventListener('click',()=>{closeDlg();drawWheel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dlg').classList.contains('on')){closeDlg();drawWheel()}});
+$('form').addEventListener('submit',e=>{
   e.preventDefault();if(!picked)return;
   const name=$('who').value.trim().replace(/\s+/g,' ');
-  if(!name){$('err').textContent='Điền tên giúp mình nhé.';return}
+  if(!name){$('err').textContent='Bạn điền tên giúp mình nhé.';return}
   const dup=Object.entries(state.assign).find(([,v])=>v.toLowerCase()===name.toLowerCase());
-  if(dup){const it=ITEMS.find(i=>i.id===dup[0]);$('err').textContent=`${name} đã nhận "${it?it.name:dup[0]}" rồi. Nếu là người khác trùng tên, thêm chữ để phân biệt nhé.`;return}
-  try{localStorage.setItem('gom-name',name)}catch(e){}
-  const next={...state,assign:{...state.assign,[picked.id]:name}};
-  $('ok').disabled=true;
+  if(dup){const it=ITEMS.find(i=>i.id===dup[0]);$('err').textContent=`${name} đã nhận "${it?it.name:dup[0]}" rồi. Nếu là người khác trùng tên, bạn thêm chữ để phân biệt nhé.`;return}
+  try{localStorage.setItem('gom-name',name)}catch(x){}
   const it=picked;closeDlg();
-  state=next;render();
-  const ok=await save(next,`Đã chốt: ${name} sẽ mang ${it.name}${it.qty?' ('+it.qty+')':''}.`);
-  $('ok').disabled=false;
-  if(!ok){const a={...state.assign};delete a[it.id];state={...state,assign:a};render()}
+  state={...state,assign:{...state.assign,[it.id]:name}};render();
+  save(`Đã chốt: ${name} sẽ mang ${it.name}${it.qty?' ('+it.qty+')':''}.`);
 });
 let pendingDel=null;
-$('list').addEventListener('click',async e=>{
+$('list').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]');if(!b)return;
   const id=b.dataset.del;
   if(pendingDel!==id){pendingDel=id;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(pendingDel===id){pendingDel=null;renderList()}},3000);return}
   pendingDel=null;const a={...state.assign};delete a[id];
-  const prev=state;state={...state,assign:a};render();
-  if(!await save(state,'Đã xoá. Món này đã quay lại vòng quay.')){state=prev;render()}
+  state={...state,assign:a};render();save('Đã xoá. Món này đã quay lại vòng quay.');
+});
+$('nmForm').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('nmName').value.trim().replace(/\s+/g,' ');if(!n)return;$('nmName').value='';
+  if(state.nomam.some(x=>x.toLowerCase()===n.toLowerCase())){$('nmMsg').textContent=`Tên ${n} đã có trong danh sách rồi.`;return}
+  state={...state,nomam:[...state.nomam,n]};renderNomam();save(`Đã ghi chú: ${n} không ăn được mắm nêm.`,'nmMsg');
+});
+$('nmList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-nm]');if(!b)return;const l=[...state.nomam];l.splice(+b.dataset.nm,1);
+  state={...state,nomam:l};renderNomam();save('Đã bỏ tên khỏi ghi chú mắm nêm.','nmMsg');
 });
 $('copy').addEventListener('click',async()=>{
   const t='Gom đồ ăn thứ Hai\n'+ITEMS.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}: ${state.assign[i.id]||'chưa có ai'}`).join('\n')+(state.nomam.length?'\nKhông ăn được mắm nêm (cần nước mắm chua ngọt): '+state.nomam.join(', '):'');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Đã copy!';setTimeout(()=>$('copy').textContent='Copy danh sách',1800)}
-  catch(e){$('msg').textContent='Trình duyệt chặn copy, bạn chụp màn hình danh sách giúp mình nhé.'}
+  catch(x){$('msg').textContent='Trình duyệt chặn copy, bạn chụp màn hình danh sách giúp mình nhé.'}
 });
 render();
 }
