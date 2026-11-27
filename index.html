@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vòng quay gom đồ</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/*
+VOICE: dễ thương, vui, như một buổi picnic văn phòng.
+IDEA: khăn trải bàn caro picnic và nhãn dán retro dán lên hộp cơm.
+PICTURE: vòng quay pastel viền mực đen dày, bóng đổ cứng, kim hình trái tim.
+COLOUR and TYPE: kem bơ, đỏ cà chua, xanh bạc hà, vàng bơ, hồng đào; Baloo 2 + Be Vietnam Pro.
+LAYOUT: thẻ tiêu đề như sticker, vòng quay + nút, rồi danh sách món dạng thẻ dán.
+*/
+:root{--cream:#fff4e0;--ink:#2b2118;--tomato:#ff6b5b;--mint:#7fd6b0;--butter:#ffd166;--sky:#8ecae6;--pink:#f7a1c4;--card:#fffaf0;--mute:#6b5a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-color:var(--cream);background-image:radial-gradient(rgba(43,33,24,.12) 1.2px,transparent 1.4px);background-size:18px 18px}
+.top{padding:clamp(18px,3vw,36px) max(4vw,14px) clamp(26px,4vw,48px);
+background:repeating-linear-gradient(0deg,rgba(255,107,91,.16) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(255,107,91,.16) 0 22px,transparent 22px 44px),#fff;border-bottom:3px solid var(--ink)}
+.wrap{max-width:1080px;margin:0 auto}
+.title{display:inline-block;background:var(--butter);border:3px solid var(--ink);border-radius:22px;padding:12px 22px 14px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.2deg);max-width:100%}
+h1{font:800 clamp(30px,5vw,48px)/1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0}
+.sub{margin:14px 0 0;max-width:620px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:500}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:26px}
+.wheelbox{position:relative;width:min(100%,390px);aspect-ratio:1;margin:0 auto}
+.wheelbox>svg{width:100%;height:100%;display:block;filter:drop-shadow(7px 7px 0 var(--ink))}
+#rot{transform-origin:200px 200px;transform-box:view-box}
+.wheelbox .pin{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:44px;height:48px;z-index:2;filter:drop-shadow(3px 3px 0 var(--ink))}
+.side{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.side h2{font:800 26px/1.1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 8px}
+.side p{margin:0 0 18px;color:var(--mute)}
+.big{font:800 22px "Baloo 2","Be Vietnam Pro",sans-serif;border:3px solid var(--ink);border-radius:999px;padding:12px 38px;min-height:56px;background:var(--tomato);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.big:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.big:disabled{opacity:.5;cursor:default;transform:none}
+.big:focus-visible,.btn:focus-visible,input:focus-visible,.x:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.count{display:inline-block;margin-top:16px;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.msg{min-height:24px;margin-top:12px;font-size:15px;font-weight:600;color:#b8362a}
+.band{padding:clamp(28px,4vw,52px) max(4vw,14px)}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.head h2{font:800 30px/1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0;background:var(--pink);border:3px solid var(--ink);border-radius:16px;padding:6px 16px 4px;box-shadow:4px 4px 0 var(--ink);transform:rotate(.8deg)}
+.btn{font:700 15px "Be Vietnam Pro",sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.item{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:start;box-shadow:4px 4px 0 var(--ink)}
+.dot{width:18px;height:18px;border-radius:50%;margin-top:3px;border:2px solid var(--ink)}
+.nm{font-weight:800;line-height:1.3;font-size:17px}
+.qty{white-space:nowrap;background:var(--butter);border:1.5px solid var(--ink);border-radius:8px;padding:0 6px;font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:3px}
+.who{display:inline-block;margin-top:10px;font-weight:800;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.who.empty{background:transparent;border-style:dashed;color:var(--mute);font-weight:600}
+.x{font:600 13px "Be Vietnam Pro",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.nomam{margin-top:22px;background:#fff;border:2.5px dashed var(--ink);border-radius:18px;padding:18px}
+.nomam h3{font:800 22px/1.1 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 6px}
+.nomam p{margin:0 0 12px;color:var(--mute)}
+.nmrow{display:flex;gap:10px;flex-wrap:wrap}
+input{font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);min-height:46px}
+.nmrow input{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:2px 2px 2px 12px;font-weight:700}
+.chip button{border:0;background:none;color:inherit;font-size:20px;width:36px;height:36px;cursor:pointer;border-radius:50%}
+#nmMsg{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}
+.foot{font-size:14px;color:var(--mute);margin-top:20px}
+.dlg{position:fixed;inset:0;background:rgba(43,33,24,.45);display:none;place-items:center;padding:16px;z-index:10}
+.dlg.on{display:grid}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:24px;width:min(100%,420px);box-shadow:8px 8px 0 var(--ink);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.box .k{font-size:14px;color:var(--mute);margin:0;font-weight:600}
+.box .res{font:800 clamp(28px,6vw,36px)/1.05 "Baloo 2","Be Vietnam Pro",sans-serif;margin:6px 0 8px;color:var(--tomato)}
+.box label{display:block;font-weight:700;margin:16px 0 6px}
+.box input{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row .big{font-size:18px;padding:10px 22px;min-height:48px;flex:1}
+.err{color:#b8362a;font-size:14px;min-height:20px;margin-top:6px}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.side{text-align:center}}
+@media(prefers-reduced-motion:reduce){#rot{transition:none!important}.box{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <section class="top"><div class="wrap">
+    <div class="title"><h1>Gom đồ ăn thứ Hai</h1></div>
+    <p class="sub">Thứ Hai này team mình 9 người cùng ăn bánh tráng cuốn thịt heo. Mỗi người sẽ mang một món.</p>
+    <div class="stage">
+      <div class="wheelbox" id="wheelbox">
+        <svg class="pin" viewBox="0 0 44 48" aria-hidden="true"><path d="M22 45 C10 34 3 26 3 16 C3 9 8 4 14 4 C18 4 20.5 6 22 9 C23.5 6 26 4 30 4 C36 4 41 9 41 16 C41 26 34 34 22 45 Z" fill="#ff6b5b" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/><ellipse cx="13" cy="14" rx="3.5" ry="2.5" fill="#fff" opacity=".85"/></svg>
+        <svg viewBox="0 0 400 400" role="img" aria-label="Vòng quay các món còn lại"><g id="rot"></g><circle cx="200" cy="200" r="30" fill="#ffd166" stroke="#2b2118" stroke-width="4"/><circle cx="191" cy="194" r="3.5" fill="#2b2118"/><circle cx="209" cy="194" r="3.5" fill="#2b2118"/><path d="M190 206 Q200 214 210 206" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="side">
+        <h2 id="sideTitle">Tới lượt bạn quay</h2>
+        <p id="sideText">Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.</p>
+        <button class="big" id="spin" type="button">Quay!</button>
+        <div class="count" id="count"></div>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Ai mang món gì?</h2><button class="btn" id="copy" type="button">Copy danh sách</button></div>
+    <ul class="list" id="list"></ul>
+    <div class="nomam"><h3>Ai không ăn được mắm nêm?</h3><p>Nếu bạn không ăn được mắm nêm, bạn ghi tên vào đây. Người mang nước chấm sẽ pha thêm một chén nước mắm chua ngọt cho bạn.</p><form id="nmForm" class="nmrow"><input id="nmName" maxlength="40" placeholder="Tên bạn" aria-label="Tên người không ăn được mắm nêm"><button class="btn" type="submit">Thêm tên</button></form><div id="nmList" class="chips"></div><div id="nmMsg" role="status"></div></div>
+    <p class="foot">Kết quả được lưu trên máy đang mở file này. Nếu bạn lỡ ghi nhầm, bạn bấm "Xoá" để món đó quay lại vòng quay.</p>
+  </div></section>
+</main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="resName">
+  <div class="box">
+    <p class="k">Bạn sẽ mang món:</p>
+    <div class="res" id="resName"></div>
+    <div class="note" id="resNote"></div>
+    <form id="form">
+      <label for="who">Bạn tên là gì?</label>
+      <input id="who" autocomplete="name" maxlength="40" placeholder="Ví dụ: Minh Anh">
+      <div class="err" id="err"></div>
+      <div class="row"><button class="big" type="submit" id="ok">Chốt món này</button><button class="btn" type="button" id="cancel">Huỷ, để người khác quay</button></div>
+    </form>
+  </div>
+</div>
+<script id="appjs">
+{
+const ITEMS=[
+ {id:'thit',name:'Thịt heo luộc',short:'Thịt luộc',qty:'2 kg',note:'Ba chỉ hoặc chân giò, luộc sẵn',c:'#ff6b5b'},
+ {id:'banhtrang',name:'Bánh tráng cuốn',short:'Bánh tráng',qty:'',note:'Loại cuốn được, không cần nhúng nước càng tốt',c:'#fff4e0'},
+ {id:'bun',name:'Bún tươi',short:'Bún tươi',qty:'',note:'',c:'#7fd6b0'},
+ {id:'trung',name:'Trứng luộc',short:'Trứng',qty:'9 quả',note:'Luộc chín, cắt lát mỏng',c:'#ffd166'},
+ {id:'rauthom',name:'Rau sống',short:'Rau sống',qty:'',note:'Xà lách và rau thơm các loại: húng quế, tía tô, diếp cá, húng lủi',c:'#b5e48c'},
+ {id:'nuocham',name:'Nước chấm mắm nêm',short:'Nước chấm',qty:'',note:'Mắm nêm pha với tỏi, ớt, đường, chanh hoặc thơm xay. Bạn pha thêm một chén nước mắm chua ngọt nếu có người ghi tên ở mục bên dưới.',c:'#c08552'},
+ {id:'dualeo',name:'Dưa leo',short:'Dưa leo',qty:'',note:'Cắt sợi hoặc lát dài',c:'#8ecae6'},
+ {id:'nuocuong',name:'Nước uống và đá',short:'Nước uống',qty:'',note:'Trà đá hoặc nước ngọt đủ cho 9 người, kèm đá và ly',c:'#ffb38a'},
+ {id:'traicay',name:'Trái cây tráng miệng',short:'Trái cây',qty:'',note:'Gọt sẵn, ví dụ dưa hấu, xoài hoặc ổi',c:'#f7a1c4'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const KEY='gom-do-thu-hai-v1';
+let state={assign:{},nomam:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)state=JSON.parse(raw)}catch(e){}
+state.assign=state.assign||{};state.nomam=Array.isArray(state.nomam)?state.nomam:[];
+const free=()=>ITEMS.filter(i=>!state.assign[i.id]);
+let rot=0,spinning=false,picked=null;
+
+function textColor(c){const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return '#2b2118'}
+function drawWheel(){
+  const f=free(),g=$('rot');rot=0;g.style.transition='none';g.style.transform='rotate(0deg)';
+  if(!f.length){g.innerHTML='<circle cx="200" cy="200" r="190" fill="#7fd6b0" stroke="#2b2118" stroke-width="5"/><text x="200" y="140" text-anchor="middle" fill="#2b2118" font-size="30" font-weight="800" font-family="Baloo 2, sans-serif">Đã chia xong!</text>';return}
+  const n=f.length,seg=360/n,R=190;
+  const pt=a=>{const r=(a-90)*Math.PI/180;return[200+R*Math.cos(r),200+R*Math.sin(r)]};
+  g.innerHTML=f.map((it,i)=>{
+    const a0=i*seg,a1=a0+seg,mid=a0+seg/2,[x0,y0]=pt(a0),[x1,y1]=pt(a1),tc=textColor(it.c);
+    const shape=n===1?`<circle cx="200" cy="200" r="${R}" fill="${it.c}"/>`:`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${seg>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${it.c}" stroke="#2b2118" stroke-width="3"/>`;
+    const fs=n>7?18:n>4?20:23,fl=n>1&&mid<180,ty=n===1?120:48;
+    return shape+`<g transform="rotate(${mid} 200 200)"><text x="200" y="${ty}" transform="rotate(${fl?-90:90} 200 ${ty})" text-anchor="${fl?'end':'start'}" dominant-baseline="middle" fill="${tc}" font-size="${fs}" font-weight="800" font-family="Baloo 2, Be Vietnam Pro, sans-serif">${esc(it.short)}</text></g>`;
+  }).join('')+`<circle cx="200" cy="200" r="${R}" fill="none" stroke="#2b2118" stroke-width="5"/>`;
+}
+function renderList(){
+  $('list').innerHTML=ITEMS.map(it=>{
+    const w=state.assign[it.id];
+    return `<li class="item"><span class="dot" style="background:${it.c}"></span><div><div class="nm">${esc(it.name)}${it.qty?` · <span class="qty">${esc(it.qty)}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}<div class="who ${w?'':'empty'}">${w?esc(w):'Chưa có ai nhận món này'}</div></div>${w?`<button class="x" type="button" data-del="${it.id}">Xoá</button>`:'<span></span>'}</li>`;
+  }).join('');
+  const left=free().length;
+  $('count').textContent=left?`Hiện còn ${left} trên 9 món chưa có người nhận.`:'Cả 9 món đều đã có người nhận.';
+  $('spin').disabled=!left;
+  $('sideTitle').textContent=left?'Tới lượt bạn quay':'Cả team đã chia xong, hẹn gặp nhau thứ Hai!';
+  $('sideText').textContent=left?'Bạn bấm nút Quay. Vòng quay dừng ở món nào thì bạn mang món đó. Sau đó bạn điền tên mình và bấm Chốt. Món đã có người nhận sẽ tự rời khỏi vòng quay.':'Bạn xem danh sách bên dưới. Bạn bấm "Copy danh sách" để gửi vào nhóm chat.';
+}
+function render(){drawWheel();renderList();renderNomam()}
+function renderNomam(){const l=state.nomam;$('nmList').innerHTML=l.length?l.map((n,i)=>`<span class="chip">${esc(n)}<button type="button" data-nm="${i}" aria-label="Bỏ tên ${esc(n)}">×</button></span>`).join(''):'<span class="note">Hiện chưa có ai ghi tên.</span>'}
+$('nmForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('nmName').value.trim().replace(/\s+/g,' ');if(!n)return;$('nmName').value='';if(state.nomam.some(x=>x.toLowerCase()===n.toLowerCase())){$('nmMsg').textContent=`Tên ${n} đã có trong danh sách rồi.`;return}state={...state,nomam:[...state.nomam,n]};render();await save(state,`Đã ghi chú: ${n} không ăn được mắm nêm.`);$('nmMsg').textContent=$('msg').textContent});
+$('nmList').addEventListener('click',async e=>{const b=e.target.closest('[data-nm]');if(!b)return;const l=[...state.nomam];l.splice(+b.dataset.nm,1);state={...state,nomam:l};render();await save(state,'Đã bỏ tên khỏi ghi chú mắm nêm.');$('nmMsg').textContent=$('msg').textContent});
+
+async function save(next,okMsg){
+  try{localStorage.setItem(KEY,JSON.stringify(next));$('msg').textContent=okMsg||'Đã lưu.'}
+  catch(e){$('msg').textContent=okMsg||'Đã ghi nhận.'}
+  return true;
+}
+
+$('spin').addEventListener('click',()=>{
+  const f=free();if(spinning||!f.length)return;
+  spinning=true;$('spin').disabled=true;$('msg').textContent='';
+  const k=Math.floor(Math.random()*f.length),seg=360/f.length,mid=k*seg+seg/2,jit=(Math.random()-.5)*seg*.6;
+  const target=Math.ceil(rot/360)*360+360*6+(360-mid)+jit;rot=target;
+  const g=$('rot'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  g.style.transition=reduce?'none':'transform 4.2s cubic-bezier(.15,.75,.12,1)';
+  requestAnimationFrame(()=>{g.style.transform=`rotate(${target}deg)`});
+  setTimeout(()=>{spinning=false;picked=f[k];openDlg()},reduce?150:4300);
+});
+function openDlg(){
+  $('resName').textContent=picked.name+(picked.qty?' · '+picked.qty:'');
+  $('resNote').textContent=picked.note||'';$('err').textContent='';
+  try{$('who').value=localStorage.getItem('gom-name')||''}catch(e){}
+  $('dlg').classList.add('on');setTimeout(()=>$('who').focus(),50);
+}
+function closeDlg(){$('dlg').classList.remove('on');picked=null;$('spin').disabled=!free().length}
+$('cancel').addEventListener('click',closeDlg);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dlg').classList.contains('on'))closeDlg()});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!picked)return;
+  const name=$('who').value.trim().replace(/\s+/g,' ');
+  if(!name){$('err').textContent='Điền tên giúp mình nhé.';return}
+  const dup=Object.entries(state.assign).find(([,v])=>v.toLowerCase()===name.toLowerCase());
+  if(dup){const it=ITEMS.find(i=>i.id===dup[0]);$('err').textContent=`${name} đã nhận "${it?it.name:dup[0]}" rồi. Nếu là người khác trùng tên, thêm chữ để phân biệt nhé.`;return}
+  try{localStorage.setItem('gom-name',name)}catch(e){}
+  const next={...state,assign:{...state.assign,[picked.id]:name}};
+  $('ok').disabled=true;
+  const it=picked;closeDlg();
+  state=next;render();
+  const ok=await save(next,`Đã chốt: ${name} sẽ mang ${it.name}${it.qty?' ('+it.qty+')':''}.`);
+  $('ok').disabled=false;
+  if(!ok){const a={...state.assign};delete a[it.id];state={...state,assign:a};render()}
+});
+let pendingDel=null;
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const id=b.dataset.del;
+  if(pendingDel!==id){pendingDel=id;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(pendingDel===id){pendingDel=null;renderList()}},3000);return}
+  pendingDel=null;const a={...state.assign};delete a[id];
+  const prev=state;state={...state,assign:a};render();
+  if(!await save(state,'Đã xoá. Món này đã quay lại vòng quay.')){state=prev;render()}
+});
+$('copy').addEventListener('click',async()=>{
+  const t='Gom đồ ăn thứ Hai\n'+ITEMS.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}: ${state.assign[i.id]||'chưa có ai'}`).join('\n')+(state.nomam.length?'\nKhông ăn được mắm nêm (cần nước mắm chua ngọt): '+state.nomam.join(', '):'');
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Đã copy!';setTimeout(()=>$('copy').textContent='Copy danh sách',1800)}
+  catch(e){$('msg').textContent='Trình duyệt chặn copy, bạn chụp màn hình danh sách giúp mình nhé.'}
+});
+render();
+}
+</script>
+</body>
+</html>
